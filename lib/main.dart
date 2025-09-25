@@ -13,7 +13,24 @@ import 'modules/hall-admin/myEmployees-hall-admin/presentation/screens/myEmploye
 import 'modules/hall-admin/notification-hall-admin/presentation/screens/notification-hallAdmin-screen.dart';
 import 'modules/hall-admin/profile-hall-admin/edit-profile-hall-admin/presentation/screens/EditProfile-AdminHall-screen.dart';
 import 'modules/hall-admin/profile-hall-admin/view-profile-hall-admin/presentation/screens/vieProfile-hallAdmin-screen.dart';
+import 'modules/user/booking/presentation/screens/te1.dart';
+import 'modules/user/booking/presentation/screens/test.dart';
+import 'modules/user/both-joys-And-relievedHall/joys-And-relieved-details/presentation/components/joys-video-details.dart';
+import 'modules/user/both-joys-And-relievedHall/joys-And-relieved-details/presentation/screens/joys-reliev-details-photo.dart';
+import 'modules/user/both-joys-And-relievedHall/joys-And-relieved-details/presentation/screens/joys-reliev-details-video.dart';
+import 'modules/user/both-joys-And-relievedHall/joys-And-relieved-details/presentation/screens/joys-relieved-details-screen.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/cars-service-hall.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/decor-joys-service.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/hospitality-service.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/joys-Arada-screen.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/joys.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/promoVideo-service.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/protiction-photography-screen.dart';
 import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/relieved.dart';
+import 'modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/services-both-Jo-Re-screen.dart';
+import 'modules/user/home-user/presentation/screens/homeScreen-user.dart';
+import 'modules/user/inquiry/presentation/screens/send-and-view-user-inquiry.dart';
+import 'modules/user/inquiry/presentation/screens/send-user-inquiry.dart';
 import 'modules/user/joys-hall/services-hall/services-joys-hall/presentation/screens/Joys-Hall-Services-screen.dart';
 
 main() async {
@@ -24,7 +41,6 @@ main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return
@@ -41,7 +57,7 @@ class MyApp extends StatelessWidget {
         ),
         //translations: AppTranslation(),
         // locale: StorageHandler().locale,
-        initialRoute: BothReHallServicesScreen.name,
+        initialRoute: LougeInformationHallAdminScreen.name,//ChatUserScreen.name,
         getPages: [
           LougeInformationHallAdminScreen.page,
           WaitHallAdminScreen.page,
@@ -54,7 +70,25 @@ class MyApp extends StatelessWidget {
           ViewProfileHallAdminScreen.page,
           MyEmployeesHallAdminScreen.page,
           JoysHallServicesScreen.page,
-          BothReHallServicesScreen.page
+          //BothReHallServicesScreen.page
+          BothJoysServicesScreen.page,
+          BothRe_JoysHallServicesScreen.page,
+          BothRelievedServicesScreen.page,
+          HomeUserScreen.page,
+          BookingUserScreen.page,
+          ChatUserScreen.page,
+          BothDetailsJoysReHallScreen.page,
+          BothRe_JoysHallPhotoScreen.page,
+          BothRe_JoysHallVideoScreen.page,
+          JoysAradaServicesScreen.page,
+          ProtectionPhotogServicesScreen.page,
+          CarServicesScreen.page,
+          DecorJoysServicesScreen.page,
+          HospitalityServicesScreen.page,
+          PromoVideoServicesScreen.page,
+          ChatUserScreen.page,
+          BothDetailsJoysReHallScreen.page
+
         ],
 
       );

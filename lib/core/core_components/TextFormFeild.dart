@@ -16,6 +16,7 @@ class TextFieldWhite extends StatelessWidget {
   double? hintfontSize;
   Color? hintcolorTextStyle;
   Icon? icon;
+  TextEditingController? controller;
 
   TextFieldWhite(
       {required this.title,
@@ -29,7 +30,8 @@ class TextFieldWhite extends StatelessWidget {
         this.hint,
         this.hintcolorTextStyle,
         this.hintfontSize,
-        this.hintfontWeight
+        this.hintfontWeight,
+        this.controller
       });
   @override
   Widget build(BuildContext context) {
@@ -45,6 +47,7 @@ class TextFieldWhite extends StatelessWidget {
         child:
         TextField(
           obscureText: true, // لإخفاء كلمة المرور
+          controller: controller,
           decoration: InputDecoration(
             labelText: "$title",
             prefixIcon:icon != null

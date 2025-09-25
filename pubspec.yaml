@@ -43,6 +43,12 @@ dependencies:
   flutter_rating_bar: ^4.0.0
   moon_icons: ^0.0.1
   rive: ^0.7.0
+  intl: ^0.17.0
+  video_player: ^2.4.5
+  extended_image: ^8.0.0
+  image_picker: ^1.0.0
+  permission_handler: ^10.2.0
+
   # package to improve picture
   #  flutter_image_compress: ^1.1.0
   #  permission_handler: ^10.2.0

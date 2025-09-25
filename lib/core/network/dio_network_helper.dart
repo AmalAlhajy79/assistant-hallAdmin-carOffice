@@ -11,8 +11,8 @@ class DioNetworkHelper extends NetworkHelper{
 
   static Map<String,String> get _headers => {
     'Content-Type':'application/json',
-    'Accept':'application/json',  //kYrje6eSKuRmhUGDNKKpgUn3pQKSjCbqOfn3pdwjcIeFbOk3fmhS68pYJRSz // for prpvider
-    'Authorization': 'Bearer dUULKockrOky9xyqSrImWoKXgUojuj68EtNBsoNuCDkQs2QeWzEaS560U0ES'//Jqezsk3ZzgG9aR8QGiAW6IiPsJ2JYtWOMetHKnORxQqQ5CZVmAcvgIFFfQv8'//Jqezsk3ZzgG9aR8QGiAW6IiPsJ2JYtWOMetHKnORxQqQ5CZVmAcvgIFFfQv8' //35Rr1OY6VD5imFy4ER0gwexui82UlE50eNGLwiehd9IfVjJUDHh1yWMh0Rgq'
+    'Accept':'application/json',
+    'Authorization': 'Bearer 9|Wn4ncQKRtNLHkANRkjpsbxvieTyC0Y2GwbJgvlHoc302ad22',    //hall admin   6|Oq7609QY0zepVmNBddKq9VPR12LXzO36iqfXMYI4220f9bd3'//Jqezsk3ZzgG9aR8QGiAW6IiPsJ2JYtWOMetHKnORxQqQ5CZVmAcvgIFFfQv8'//Jqezsk3ZzgG9aR8QGiAW6IiPsJ2JYtWOMetHKnORxQqQ5CZVmAcvgIFFfQv8' //35Rr1OY6VD5imFy4ER0gwexui82UlE50eNGLwiehd9IfVjJUDHh1yWMh0Rgq'
     //   if(StorageHandler().hasToken)
   //     'Authorization': 'Bearer ${StorageHandler().token}'
  };
@@ -46,7 +46,8 @@ class DioNetworkHelper extends NetworkHelper{
       String url,
       {Map<String, String>? headers,
         Map<String, dynamic>? body,
-        Map<String,String>? files
+        Map<String,dynamic>? files,
+        FormData? data
       }) async{
     try{
       dynamic data = body;
@@ -83,7 +84,7 @@ class DioNetworkHelper extends NetworkHelper{
       String url, {
         Map<String, String>? headers,
         Map<String, dynamic>? body,
-        Map<String,String>? files
+        Map<String,dynamic>? files
       }) async{
     try{
       dynamic data = body;

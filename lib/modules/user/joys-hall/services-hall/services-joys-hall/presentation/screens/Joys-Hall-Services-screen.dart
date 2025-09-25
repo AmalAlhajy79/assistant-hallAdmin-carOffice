@@ -7,13 +7,14 @@ import '../../../../../../../core/core_components/app_scaffold.dart';
 import '../../../../../../../core/core_components/button.dart';
 import '../../../../../../../core/core_components/containerScreen.dart';
 import '../../../../../../../core/core_components/textUtiles.dart';
+import '../../../../../both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/cars-service-hall.dart';
 import '../components/circular-container.dart';
 import '../components/family-song-table.dart';
 import '../components/text-and-checkbox.dart';
 import '../controller/joys-hall-services/joys-hall-services-Controller.dart';
 import '../controller/joys-hall-services/joys-hall-services-binding.dart';
 
-class JoysHallServicesScreen extends StatelessWidget {
+class JoysHallServicesScreen extends GetView<JoysHallServicesController> {
   static const name = '/joysHallServicesScreen';
   static final page = GetPage(
       name: name,
@@ -22,8 +23,9 @@ class JoysHallServicesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //final JoysHallServicesController controller =  Get.find();
+    Get.lazyPut<JoysHallServicesController>(() => JoysHallServicesController());
     var mq = MediaQuery.of(context).size;
-    final JoysHallServicesController controller = Get.find();
 
     return AppScaffold(
       body: Stack(
@@ -42,7 +44,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       IconButton(
-                        onPressed: () {},
+                        onPressed: () {Get.back();},
                         icon: Icon(
                           Icons.arrow_back_ios_new_sharp,
                           color: Colors.black,
@@ -133,14 +135,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Open buffer',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 SizedBox(
@@ -211,14 +213,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Hospitality',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 ButtonScreen(
@@ -226,9 +228,10 @@ class JoysHallServicesScreen extends StatelessWidget {
                                   onTap: () {},
                                   colorTextStyle: Colors.white,
                                   colorContainer: AppColors.zayteGamiq,
-                                  fontSize: 11.4,
+                                  fontSize: 11,
                                   height: 6.w,
-                                  weight: 14.4.w,
+                                  weight: 13.4.w,
+                                  fontWeight: FontWeight.w400,
                                 )
                               ],
                             ),
@@ -247,7 +250,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "The hall",
                                     value: controller
                                         .isChecked_Hospitality_TheHall.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_Hospitality_TheHall
                                           .value = value ?? false;
@@ -257,7 +260,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "External",
                                     value: controller
                                         .isChecked_Hospitality_External.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_Hospitality_External
                                           .value = value ?? false;
@@ -279,14 +282,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Arada band',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 ButtonScreen(
@@ -294,9 +297,10 @@ class JoysHallServicesScreen extends StatelessWidget {
                                   onTap: () {},
                                   colorTextStyle: Colors.white,
                                   colorContainer:AppColors.zayteGamiq,
-                                  fontSize: 11.4,
+                                  fontSize: 11,
                                   height: 6.w,
-                                  weight: 14.4.w,
+                                  weight: 13.4.w,
+                                  fontWeight: FontWeight.w400,
                                 )
                               ],
                             ),
@@ -315,7 +319,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "The hall",
                                     value: controller
                                         .isChecked_AradaBand_TheHall.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_AradaBand_TheHall
                                           .value = value ?? false;
@@ -325,7 +329,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "External",
                                     value: controller
                                         .isChecked_AradaBand_External.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_AradaBand_External
                                           .value = value ?? false;
@@ -347,24 +351,26 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'The car',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 ButtonScreen(
                                   title: 'View',
-                                  onTap: () {},
+                                  onTap: () {Get.toNamed(CarServicesScreen.name);
+                                    },
                                   colorTextStyle: Colors.white,
                                   colorContainer: AppColors.zayteGamiq,
-                                  fontSize: 11.4,
+                                  fontSize: 11,
                                   height: 6.w,
-                                  weight: 14.4.w,
+                                  weight: 13.4.w,
+                                  fontWeight: FontWeight.w400,
                                 )
                               ],
                             ),
@@ -383,7 +389,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "The hall",
                                     value: controller
                                         .isChecked_TheCar_TheHall.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_TheCar_TheHall
                                           .value = value ?? false;
@@ -393,7 +399,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "External",
                                     value: controller
                                         .isChecked_TheCar_External.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_TheCar_External
                                           .value = value ?? false;
@@ -415,14 +421,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Songs',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                               ],
@@ -444,14 +450,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Change dacor',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 ButtonScreen(
@@ -459,9 +465,10 @@ class JoysHallServicesScreen extends StatelessWidget {
                                   onTap: () {},
                                   colorTextStyle: Colors.white,
                                   colorContainer: AppColors.zayteGamiq,
-                                  fontSize: 11.4,
+                                  fontSize: 11,
                                   height: 6.w,
-                                  weight: 14.4.w,
+                                  weight: 13.4.w,
+                                  fontWeight: FontWeight.w400,
                                 )
                               ],
                             ),
@@ -500,14 +507,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Photography',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 ButtonScreen(
@@ -515,9 +522,10 @@ class JoysHallServicesScreen extends StatelessWidget {
                                   onTap: () {},
                                   colorTextStyle: Colors.white,
                                   colorContainer: AppColors.zayteGamiq,
-                                  fontSize: 11.4,
+                                  fontSize: 10.5,
                                   height: 6.w,
-                                  weight: 19.4.w,
+                                  weight: 19.w,
+                                  fontWeight: FontWeight.w400,
                                 )
                               ],
                             ),
@@ -536,7 +544,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "The hall",
                                     value: controller
                                         .isChecked_Photography_TheHall.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_Photography_TheHall
                                           .value = value ?? false;
@@ -546,7 +554,7 @@ class JoysHallServicesScreen extends StatelessWidget {
                                     title: "External",
                                     value: controller
                                         .isChecked_Photography_External.value,
-                                    fontSize: 15.6,
+                                    fontSize: 15,
                                     onChanged: (value) {
                                       controller.isChecked_Photography_External
                                           .value = value ?? false;
@@ -568,14 +576,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Protection for photography',
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 66.w,
+                                  weight: 62.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 ButtonScreen(
@@ -583,9 +591,10 @@ class JoysHallServicesScreen extends StatelessWidget {
                                   onTap: () {},
                                   colorTextStyle: Colors.white,
                                   colorContainer:AppColors.zayteGamiq,
-                                  fontSize: 11.4,
+                                  fontSize: 11,
                                   height: 6.w,
-                                  weight: 14.4.w,
+                                  weight: 13.4.w,
+                                  fontWeight: FontWeight.w400,
                                 )
                               ],
                             ),
@@ -626,14 +635,14 @@ class JoysHallServicesScreen extends StatelessWidget {
                               children: [
                                 CircularContainerScreen(
                                   title: 'Promo',
-                                  fontSize: 18.5,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
                                   border: Border.all(
                                       width: 1, color: Colors.black87),
                                   borderRadius:
                                       BorderRadius.all(Radius.circular(13.w)),
                                   height: 10.w,
-                                  weight: 42.w,
+                                  weight: 36.w,
                                   colorTextStyle: (Colors.black87),
                                 ),
                                 ButtonScreen(
@@ -641,9 +650,10 @@ class JoysHallServicesScreen extends StatelessWidget {
                                   onTap: () {},
                                   colorTextStyle: Colors.white,
                                   colorContainer:  AppColors.zayteGamiq,
-                                  fontSize: 11.4,
+                                  fontSize: 11,
                                   height: 6.w,
-                                  weight: 14.4.w,
+                                  weight: 13.4.w,
+                                  fontWeight: FontWeight.w400,
                                 )
                               ],
                             ),

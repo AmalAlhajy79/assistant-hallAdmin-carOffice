@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:hall_gradition/core/ui_sizer/app_sizer.dart';
 
-class DropdownController extends GetxController {
+class DropdownHospitalityRelivedBothController extends GetxController {
   var selectedValues = <String>{}.obs;
 
   void toggleValue(String value) {
@@ -24,8 +24,8 @@ class DropdownController extends GetxController {
   }
 }
 
-class HospitalityDropdown extends StatelessWidget {
-  final DropdownController controller = Get.put(DropdownController());
+class HospitalityRelivedBothDropdown extends StatelessWidget {
+  final DropdownHospitalityRelivedBothController controller = Get.put(DropdownHospitalityRelivedBothController());
 
   final List<String> options = ['Cumin and lemon', 'Bitter coffee', 'Date'];
 
@@ -58,28 +58,21 @@ class HospitalityDropdown extends StatelessWidget {
           );
         }).toList();
       },
-      child: Container(
-        // padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        // decoration: BoxDecoration(
-        //   border: Border.all(color: Colors.grey),
-        //   borderRadius: BorderRadius.circular(8),
-        // ),
-        height: 12.w,
-        width: 86.w,
+      child:
+      Container(
+        height: 8.w,
+        width: 7.w,
         decoration: BoxDecoration(
-            color: Colors.white,
-            border:Border(bottom: BorderSide(color: Colors.black54,width: 1))
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-
-            Padding(
-              padding:  EdgeInsets.only(left: 2.w),
-              child: Text('chose the lounge type'),
-            ),
-            Icon(Icons.arrow_drop_down, size: 25),
-          ],
+            shape: BoxShape.circle,
+            border: Border(
+              left: BorderSide(width: 1.8),
+              right: BorderSide(width: 1.8),
+              top: BorderSide(width: 1.8),
+              bottom: BorderSide(width: 1.8),
+            )),
+        child: Icon(
+          Icons.arrow_drop_down_outlined,
+          size: 6.w,
         ),
       ),
     );
