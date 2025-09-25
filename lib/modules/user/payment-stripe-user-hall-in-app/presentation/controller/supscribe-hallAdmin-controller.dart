@@ -1,17 +1,20 @@
 import 'dart:io';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:hall_gradition/modules/hall-admin/subsicribe-hall-in-app/data/models/supscribe-hallAdmin-model.dart';
+import '../../../fetch-user-MyBooking/data/data_source/fetch-userBooking-datasource.dart';
+import '../../../fetch-user-MyBooking/presentation/controller/fetch-userBooking-controller.dart';
 import '../../data/data-source/supscribe-hallAdmin-data-source.dart';
+import '../../data/models/supscribe-hallAdmin-model.dart';
 
-class SubscriptionController extends GetxController {
-  final SubscriptionDataSource dataSource;
-  final PaymentAdminHallController paymentAdminHallController = Get.put(PaymentAdminHallController(PaymentAdminHallDataSource()));
+class PaymentStripeToBookingController extends GetxController {
+  final PaymentStripeUserDataSource dataSource;
+  final PaymentAdminHallController paymentAdminHallController = Get.put(PaymentAdminHallController(CheckPaymentStripeUserDataSource()));
 
-  SubscriptionController(this.dataSource);
+  PaymentStripeToBookingController(this.dataSource);
 
   RxBool isLoading = false.obs;
   RxString errorMessage = ''.obs;
@@ -21,8 +24,8 @@ class SubscriptionController extends GetxController {
       errorMessage.value = '';
       printIP();
 
-      final subscription = await dataSource.subscribeToHall();
-      final clientSecret = subscription.clientSecret;
+      final payment_UserToBookingHall = await dataSource.paymentUserToBookingHall();
+      final clientSecret = payment_UserToBookingHall.clientSecret;
 
       print("Client Secret received: $clientSecret");
 
@@ -48,9 +51,10 @@ class SubscriptionController extends GetxController {
       await Stripe.instance.presentPaymentSheet();
 
       Get.snackbar("نجاح", "تم الدفع بنجاح 🎉", snackPosition: SnackPosition.BOTTOM);
+      final FetchBookingUserHallController fetchBookingUserHallController = Get.put(FetchBookingUserHallController(Get.put<BookingDataSource>(BookingDataSource(Dio()))));
 
       // ✅ تأكيد الدفع عبر التابع
-      await paymentAdminHallController.confirmPayment(paymentIntentId);
+      await paymentAdminHallController.confirmPayment(paymentIntentId,fetchBookingUserHallController.Pub_Id_Booking_request);
 
     } catch (e) {
       if (e is StripeException && e.error.localizedMessage == 'The payment flow has been canceled') {
@@ -74,55 +78,6 @@ class SubscriptionController extends GetxController {
       throw Exception("فشل استخراج payment_intent_id من client_secret");
     }
   }
-
-// Future<void> subscribeAndPay() async {
-  //   try {
-  //     isLoading.value = true;
-  //     errorMessage.value = '';
-  //     printIP();
-  //
-  //     // 👇 استدعاء الداتا سورس للحصول على client_secret من السيرفر
-  //     final subscription = await dataSource.subscribeToHall();
-  //
-  //     final clientSecret = subscription.clientSecret;
-  //
-  //     print("Client Secret received: $clientSecret");
-  //
-  //     // ⚠️ تأكد أن clientSecret ليس فارغ
-  //     if (clientSecret.isEmpty) {
-  //       throw Exception("لم يتم استلام client_secret من السيرفر");
-  //     }
-  //
-  //     print("Initializing Payment Sheet...");
-  //     await Stripe.instance.initPaymentSheet(
-  //       paymentSheetParameters: SetupPaymentSheetParameters(
-  //         paymentIntentClientSecret: clientSecret,
-  //         merchantDisplayName: 'Your App',
-  //         style: ThemeMode.light,
-  //         allowsDelayedPaymentMethods: true,
-  //       ),
-  //     );
-  //
-  //     print("Presenting Payment Sheet...");
-  //     await Stripe.instance.presentPaymentSheet();
-  //
-  //     Get.snackbar("نجاح", "تم الدفع بنجاح 🎉", snackPosition: SnackPosition.BOTTOM);
-  //
-  //     // await paymentAdminHallController.confirmPayment(clientSecret);
-  //     // Get.snackbar("نجاح", "تم تجديد اشتراكك في التطبيق 🎉", snackPosition: SnackPosition.BOTTOM);
-  //
-  //   } catch (e) {
-  //     if (e is StripeException && e.error.localizedMessage == 'The payment flow has been canceled') {
-  //       print('Payment canceled by the user');
-  //     } else {
-  //       print('Error during payment: $e');
-  //     }
-  //     print('فشل الدفع: ${e.toString()}');
-  //     errorMessage.value = 'فشل الدفع: ${e.toString()}';
-  //   } finally {
-  //     isLoading.value = false;
-  //   }
-  // }
 }
 
 void printIP() async {
@@ -135,21 +90,27 @@ void printIP() async {
 
 
 class PaymentAdminHallController extends GetxController {
-  final PaymentAdminHallDataSource dataSource;
+  final CheckPaymentStripeUserDataSource dataSource;
 
   PaymentAdminHallController(this.dataSource);
 
   var isLoading = false.obs;
   var errorMessage = ''.obs;
-  var hall = Rxn<HallModel>();
+  var hall = Rxn<HallModelPayment>();
 
-  Future<void> confirmPayment(String paymentIntentId) async {
+  Future<void> confirmPayment(String paymentIntentId, int bookingId) async {
     try {
       isLoading.value = true;
       errorMessage.value = '';
-      final result = await dataSource.confirmPayment(paymentIntentId);
-      hall.value = result;
-      Get.snackbar("نجاح", "تم تجديد الاشتراك بنجاح ✅");
+      final result = await dataSource.confirmPayment(paymentIntentId, bookingId);
+
+      if (result is HallModelPayment) {
+        hall.value = result;
+        Get.snackbar("نجاح", "تم تأكيد الدفع ✅");
+      } else {
+        // رجع JSON فيه status و message
+        Get.snackbar("تنبيه", result['message'] ?? 'خطأ في الدفع');
+      }
     } catch (e) {
       errorMessage.value = e.toString();
       print(errorMessage.value);
@@ -158,4 +119,5 @@ class PaymentAdminHallController extends GetxController {
       isLoading.value = false;
     }
   }
+
 }

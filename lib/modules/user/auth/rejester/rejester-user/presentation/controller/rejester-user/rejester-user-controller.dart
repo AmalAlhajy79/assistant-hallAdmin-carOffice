@@ -1,31 +1,45 @@
+import 'dart:convert';
+
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:hall_gradition/core/consts/api_const.dart';
+import 'package:hall_gradition/modules/user/home-user/presentation/screens/homeScreen-user.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../../home-hall-admin/presentation/screens/home-hall-admin-screen.dart';
-import '../../screens/wait_HallAdmin_screen.dart';
+import '../../../../../../../../core/consts/app_colors.dart';
 
-class HallControllerrr extends GetxController {
+
+class RejesterUserControllerrr extends GetxController {
   var isLoading = false.obs;
-
   List<XFile> selectedImages = [];
   // داخل HallController
   final formKey = GlobalKey<FormState>();
 
-  final hallNameController = TextEditingController();
-  final hallPlaceController = TextEditingController();
-  final hallCapacityController = TextEditingController();
-  final contactNumberController = TextEditingController();
+  final NameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final passwordConfController = TextEditingController();
+  final locationController = TextEditingController();
+  final numberController = TextEditingController();
+  var isPasswordVisible = false.obs; // متغير مراقب باستخدام GetX
+
+  void togglePasswordVisibility() {
+    isPasswordVisible.value = !isPasswordVisible.value; // تبديل الحالة
+  }
 
   var hallImage = ''.obs;
   var imagePaths = <String>[].obs;
 
-  var selectedType = ''.obs;
-  var selectedEvents = <String>[].obs;
-
+  var selectedRole = ''.obs;
+  String userName='';
+  String userPhoto='';
+  String userToken='';
+  String userPhone='';
+  String userRole='';
   Future<void> pickImage() async {
     final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
     if (picked != null) {
@@ -33,15 +47,8 @@ class HallControllerrr extends GetxController {
     }
   }
 
-  Future<void> pickImages() async {
-    final picked = await ImagePicker().pickMultiImage();
-    if (picked.isNotEmpty) {
-      selectedImages = picked;
-      imagePaths.assignAll(picked.map((e) => e.path).toList());
-    }
-  }
 
-  void createHall() async {
+  void rejester_user() async {
     if (!formKey.currentState!.validate()) return;
 
     if (hallImage.value.isEmpty) {
@@ -49,84 +56,93 @@ class HallControllerrr extends GetxController {
       return;
     }
 
-    if (selectedType.value.isEmpty || selectedEvents.isEmpty) {
-      Get.snackbar("خطأ", "يرجى اختيار نوع القاعة والمناسبات");
-      return;
-    }
 
-    await uploadDataWithImages(
+    await uploadDataWithImage(
       hallImage.value,
-      selectedImages,
     );
   }
 
 
 
-  Future<void> uploadDataWithImages(String hallImagePath, List<XFile> images) async {
+  Future<void> uploadDataWithImage(String hallImagePath) async {
     isLoading.value = true;
 
     var request = http.MultipartRequest(
       'POST',
-      Uri.parse(ApiConst.loungeInformationHallAdmin),
+      Uri.parse(ApiConst.register),
     );
     request.headers['Accept'] =
     'application/json';
-    request.headers['Authorization'] =
-    'Bearer 6|Oq7609QY0zepVmNBddKq9VPR12LXzO36iqfXMYI4220f9bd3';
+
 
     // صورة رئيسية
     request.files.add(
-        await http.MultipartFile.fromPath('hall_image', hallImagePath));
+        await http.MultipartFile.fromPath('photo', hallImagePath));
 
-    // // الصور الإضافية
-    for (int i = 0; i < images.length; i++) {
-      request.files.add(
-        await http.MultipartFile.fromPath('images[$i]', images[i].path),
-      );
-    }
-    // print(hallNameController.text);
-    // print(hallCapacityController.text);
-    // print(hallPlaceController.text);
-    // print(contactNumberController.text);
-    // print(selectedType.value);
-    // print(selectedEvents);
-    // print(hallImage.value);
-    // print(images);
+
+    print(NameController.text);
+    print(emailController.text);
+    print(passwordController.text);
+    print(passwordConfController.text);
+    print(locationController.text);
+    print(numberController.text);
+    print(hallImage.value);
+    print(selectedRole);
     // البيانات المرسلة
     request.fields.addAll({
-      'name': hallNameController.text.trim(),
-      'capacity': hallCapacityController.text.trim(),
-      'location': hallPlaceController.text.trim(),
-      'contact': contactNumberController.text.trim(),
-      'type': selectedType.value.trim(),
+      'name': NameController.text,
+      'email': emailController.text,
+      'password': passwordController.text,
+      'password_confirmation': passwordConfController.text,
+      'location': locationController.text,
+      'number':numberController.text,
+      'role':'client'//selectedRole.value
     });
 
-    // إزالة التكرار وتحويل القيم إلى حروف صغيرة
-    List<String> uniqueEvents = selectedEvents.map((event) => event.toLowerCase()).toSet().toList();
-
-    for (int i = 0; i < uniqueEvents.length; i++) {
-      request.fields['events[$i]'] = uniqueEvents[i];
-    }
-
-
-// إرسال الصور الإضافية
-    for (int i = 0; i < images.length; i++) {
-      request.files.add(
-        await http.MultipartFile.fromPath('images[$i]', images[i].path),
-      );
-    }
-
-// طباعة الرد النصي
+    // إرسال الطلب
     var response = await request.send();
     if (response.statusCode == 200 || response.statusCode == 201) {
-      print("true........");
+      final responseBody = await response.stream.bytesToString();
+      final data = json.decode(responseBody);
 
+      // استخراج التوكين
+      final String apiToken = data['user']['api_token'];
+      print('Token: $apiToken');
+      final String user_role=data['user']['role'];
+      // استخراج توكين الجهاز من FirebaseMessaging
+      final deviceToken = await FirebaseMessaging.instance.getToken();
+      print("📱 Device Token: $deviceToken");
+      // ابعت device_token للسيرفر مع توكين المستخدم بالهيدر
+      await sendTokenToServer1(apiToken, deviceToken ?? "");
+
+
+
+      print('role: $user_role');
+      // تخزين التوكين باستخدام GetStorage
+      final box = GetStorage();
+      box.write('api_token', apiToken);
+      box.write('role', user_role);
+
+
+      if(data['user']['role']!=null){
+        userRole=box.read('role');
+        print('userRole: $userRole');
+      }
+
+      //قراءة البيانات
+      userToken=box.read('api_token');
+
+      print("true ....succese register...........");
       Get.snackbar('نجاح', 'تم رفع البيانات بنجاح');
-      Get.toNamed(WaitHallAdminScreen.name);
+
+      if(selectedRole.value=='client')
+        Get.toNamed(HomeUserScreen.name);
+
     } else {
-      print("error........");
+      print("error...in register.....");
       Get.snackbar('خطأ', 'فشل في رفع البيانات');
     }
+
   }
   // Dropdown lounge type
   var selectedValues = <String>{}.obs;
@@ -136,7 +152,7 @@ class HallControllerrr extends GetxController {
       selectedValues.remove(value);
     } else {
       selectedValues.add(value);
-      selectedType.value = value;
+      selectedRole.value = value;
     }
   }
 
@@ -148,21 +164,68 @@ class HallControllerrr extends GetxController {
     return selectedValues.isNotEmpty;
   }
 
-  // TypeEventsHall
-  void toggleValueTypeEventsHall(String value) {
-    if (selectedEvents.contains(value)) {
-      selectedEvents.remove(value);
-    } else {
-      selectedEvents.add(value); // إضافة القيمة مباشرة إلى events
+// colors change role and validation
+
+
+// 🎨 لون العنوان حسب الدور
+  Color getHeaderColor() {
+    switch (selectedRole.value) {
+      case 'client':
+        return AppColors.zayteFateh;
+      case 'owner':
+        return AppColors.col6.withOpacity(0.9);
+      case 'assistant':
+        return Colors.deepPurpleAccent;
+      case 'carSer':
+        return Colors.yellowAccent.withOpacity(0.5);
+      default:
+        return AppColors.zayteFateh; // اللون الافتراضي
     }
   }
 
-  bool isSelectedTypeEventsHall(String value) {
-    return selectedEvents.contains(value);
+// 🎨 لون زر التسجيل
+  Color getButtonColor() {
+    switch (selectedRole.value) {
+      case 'client':
+        return AppColors.zayteGamiq;
+      case 'owner':
+        return AppColors.col6;
+      case 'assistant':
+        return Colors.deepPurple;
+      case 'carSer':
+        return Colors.yellow;
+      default:
+        return AppColors.zayteGamiq; // اللون الافتراضي
+    }
   }
+  bool validateFields() {
+    if (NameController.text.isEmpty ||
+        emailController.text.isEmpty ||
+        passwordController.text.isEmpty ||
+        passwordConfController.text.isEmpty ||
+        locationController.text.isEmpty ||
+        numberController.text.isEmpty ||
+        selectedRole.value.isEmpty ||
+        hallImage.value.isEmpty) {
+      Get.snackbar("Alert", "Please fill all fields, choose a role, and select a photo");
+      return false;
+    }
+    return true;
+  }
+  Future<void> sendTokenToServer1(String userToken, String deviceToken) async {
+    final response = await http.post(
+      Uri.parse("${ApiConst.baseUrl}/save-device-token"),
+      headers: {
+        "Authorization": "Bearer $userToken",
+        "Accept": "application/json",
+      },
+      body: {
+        "device_token": deviceToken,
+      },
+    );
 
-  bool hasSelectedValuesTypeEventsHall() {
-    return selectedEvents.isNotEmpty;
+    print("✅ Device Token Sent!");
+    print(response.body);
   }
 
 }

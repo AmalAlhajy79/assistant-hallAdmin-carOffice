@@ -1,7 +1,9 @@
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hall_gradition/core/ui_sizer/app_sizer.dart';
+import 'package:video_player/video_player.dart';
+import '../../../../../../../core/consts/api_const.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/core_components/app_scaffold.dart';
 import '../../../../../../../core/core_components/button.dart';
@@ -20,9 +22,133 @@ class PromoVideoServicesScreen extends GetView<BothJoysReHallController> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor:Colors.grey.shade300, // لون شريط الحالة
+      statusBarIconBrightness: Brightness.dark, // لون أيقونات الشريط (يمكن تغييره حسب الحاجة)
+    ));
     Get.lazyPut<BothJoysReHallController>(() => BothJoysReHallController());
     var mq = MediaQuery.of(context).size;
+
+    final promoVedioServices = controller.joysServices
+        .where((service) => service.name.toLowerCase().contains('promo'))
+        .toList();
+
+    if (promoVedioServices.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.grey.shade300,
+          title: TextUtiles(
+            title: "Promo service",
+            fontSize: 20,
+            fontWeight: FontWeight.w500,
+          ),
+          leading: IconButton(
+            onPressed: () {
+              Get.back();
+            },
+            icon: Padding(
+              padding:  EdgeInsets.only(left: 4.w),
+              child: Icon(
+                Icons.arrow_back_ios_new_sharp,
+                color: Colors.black,
+                size: 24,
+              ),
+            ),
+          ),
+        ),
+        body: Column(
+          children: [
+            Stack(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(left: 0.1.w, right: 0.1.w),
+                  child: Container(
+                    height: 24.w,
+                    width: mq.width,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(7.w),
+                          bottomRight: Radius.circular(7.w)),
+                      color:AppColors.zayteFateh,
+                    ),
+                    // child: Padding(
+                    //   padding: EdgeInsets.only(
+                    //     left: 1.5.w,
+                    //     right: 12.w,
+                    //     bottom: 1.w,
+                    //   ),
+                    //   child: Container(
+                    //     height: 4.w,
+                    //     width: 4.w,
+                    //     child: Row(
+                    //       mainAxisAlignment: MainAxisAlignment.start,
+                    //       children: [
+                    //         IconButton(
+                    //           onPressed: () {
+                    //             Get.back();
+                    //           },
+                    //           icon: Icon(
+                    //             Icons.arrow_back_ios_new_sharp,
+                    //             color: Colors.black,
+                    //             size: 24,
+                    //           ),
+                    //         ),
+                    //         SizedBox(
+                    //           width: 20.w,
+                    //         ),
+                    //         TextUtiles(
+                    //           title: "Promo service",
+                    //           fontSize: 17.5,
+                    //           fontWeight: FontWeight.w500,
+                    //         )
+                    //       ],
+                    //     ),
+                    //   ),
+                    // ),
+                  ),
+                ),
+
+              ],
+            ),
+            Padding(
+              padding:  EdgeInsets.only(top: 50.w),
+              child: Center(
+                child: TextUtiles(title: "the service not found.",fontSize: 17,fontWeight: FontWeight.w400,),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final promoVedio = promoVedioServices.expand((service) => service.images).toList();
+    final promoDescription = promoVedioServices.first.description;
+    final promoPrice = promoVedioServices.first.servicePrice;
+    final vedioPath = promoVedioServices.isNotEmpty
+        ? ApiConst.urlImage + promoVedioServices[0].video!.videoPath
+        : '';
     return AppScaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.grey.shade300,
+        title: TextUtiles(
+          title: "Promo service",
+          fontSize: 20,
+          fontWeight: FontWeight.w500,
+        ),
+        leading: IconButton(
+          onPressed: () {
+            Get.back();
+          },
+          icon: Padding(
+            padding:  EdgeInsets.only(left: 4.w),
+            child: Icon(
+              Icons.arrow_back_ios_new_sharp,
+              color: Colors.black,
+              size: 24,
+            ),
+          ),
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.only(left: 1.w, right: 1.w),
         child: Container(
@@ -35,7 +161,7 @@ class PromoVideoServicesScreen extends GetView<BothJoysReHallController> {
                   Padding(
                     padding: EdgeInsets.only(left: 0.1.w, right: 0.1.w),
                     child: Container(
-                      height: mq.height * 0.58,
+                      height: mq.height * 0.56,
                       width: mq.width,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(
@@ -43,69 +169,70 @@ class PromoVideoServicesScreen extends GetView<BothJoysReHallController> {
                             bottomRight: Radius.circular(7.w)),
                         color: Colors.grey.shade300,
                       ),
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: 1.5.w,
-                          right: 12.w,
-                          bottom: 83.w,
-                        ),
-                        child: Container(
-                          height: 4.w,
-                          width: 4.w,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              IconButton(
-                                onPressed: () {
-                                  Get.back();
-                                },
-                                icon: Icon(
-                                  Icons.arrow_back_ios_new_sharp,
-                                  color: Colors.black,
-                                  size: 23,
-                                ),
-                              ),
-
-                              Padding(
-                                padding:  EdgeInsets.only(left: 26.w,top: 1.w),
-                                child: TextUtiles(
-                                  title: "Promo video",
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
+                      // child: Padding(
+                      //   padding: EdgeInsets.only(
+                      //     left: 1.5.w,
+                      //     right: 12.w,
+                      //     bottom: 83.w,
+                      //   ),
+                      //   child: Container(
+                      //     height: 4.w,
+                      //     width: 4.w,
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.start,
+                      //       children: [
+                      //         IconButton(
+                      //           onPressed: () {
+                      //             Get.back();
+                      //           },
+                      //           icon: Icon(
+                      //             Icons.arrow_back_ios_new_sharp,
+                      //             color: Colors.black,
+                      //             size: 23,
+                      //           ),
+                      //         ),
+                      //
+                      //         Padding(
+                      //           padding:  EdgeInsets.only(left: 26.w,top: 1.w),
+                      //           child: TextUtiles(
+                      //             title: "Promo video",
+                      //             fontSize: 16,
+                      //             fontWeight: FontWeight.w500,
+                      //           ),
+                      //         )
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(left: 10.w, top: 24.w),
+                    padding: EdgeInsets.only(left: 10.w, top:6.w),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Container(
                           //height: 54.w,
-                          width: mq.width * 0.73,
+                          width: mq.width * 0.72,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.all(Radius.circular(9.w)),
                           ),
                           child: Container(
-                            height: 57.8.w,
-                            //width: mq.width,
+                            height: 77.w,
+                           width: double.infinity,
                             decoration: BoxDecoration(
                               color: AppColors.white,
                               borderRadius:
                               BorderRadius.all(Radius.circular(7.w)),
                             ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.all(Radius.circular(7.w)),
-                              child: Image.asset("assets/images/promo.png",
-                                fit: BoxFit.fill,
-
-                              ),
-                            ),
+                            child: PromoVideoPlayer(videoUrl: vedioPath),
+                            // child: ClipRRect(
+                            //   borderRadius: BorderRadius.all(Radius.circular(7.w)),
+                            //   child: Image.asset("assets/images/promo.png",
+                            //     fit: BoxFit.fill,
+                            //
+                            //   ),
+                            // ),
                           ),
                         ),
                       ],
@@ -139,9 +266,9 @@ class PromoVideoServicesScreen extends GetView<BothJoysReHallController> {
                   children: [
                     Expanded(
                       child: TextUtiles(
-                        title:
-                        "The bride\'s dress and groom\'s suit are in the hall, and the bride and groom are present an hour before the party to be photographed,and then the video is shown during the party.",
-                        fontSize: 14,
+                        title:promoDescription.first,
+                        //"The bride\'s dress and groom\'s suit are in the hall, and the bride and groom are present an hour before the party to be photographed,and then the video is shown during the party.",
+                        fontSize: 15.4,
                         fontWeight: FontWeight.w400,
                         colorTextStyle: Colors.black87,
                       ),
@@ -152,7 +279,7 @@ class PromoVideoServicesScreen extends GetView<BothJoysReHallController> {
               Padding(
                 padding: EdgeInsets.only( top: 12.w,right: 1.w),
                 child: ButtonScreen(
-                  title: '150 \$',
+                  title: '${promoPrice} \$',
                   onTap: () {},
                   colorTextStyle: Colors.white,
                   colorContainer: AppColors.zayteGamiq,
@@ -167,6 +294,85 @@ class PromoVideoServicesScreen extends GetView<BothJoysReHallController> {
           ),
         ),
       ),
+    );
+  }
+}
+class PromoVideoPlayer extends StatefulWidget {
+  final String videoUrl;
+
+  const PromoVideoPlayer({Key? key, required this.videoUrl}) : super(key: key);
+
+  @override
+  _PromoVideoPlayerState createState() => _PromoVideoPlayerState();
+}
+
+class _PromoVideoPlayerState extends State<PromoVideoPlayer> {
+  late VideoPlayerController _controller;
+  bool _isPlaying = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = VideoPlayerController.network(widget.videoUrl)
+      ..initialize().then((_) {
+        setState(() {});
+        _controller.play();
+        _isPlaying = true;
+      });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _togglePlayPause() {
+    if (!_controller.value.isInitialized) return;
+    setState(() {
+      if (_controller.value.isPlaying) {
+        _controller.pause();
+        _isPlaying = false;
+      } else {
+        _controller.play();
+        _isPlaying = true;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_controller.value.isInitialized) {
+      return Center(child: CircularProgressIndicator());
+    }
+
+    return Stack(
+      children: [
+        Container(
+          width: double.infinity,
+          child: AspectRatio(
+            aspectRatio: _controller.value.aspectRatio,
+            child: VideoPlayer(_controller),
+          ),
+        ),
+        // زر شفاف كامل الفيديو للتحكم بالتشغيل والإيقاف
+        Positioned.fill(
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: _togglePlayPause,
+            child: Container(
+              color: Colors.transparent,
+              alignment: Alignment.center,
+              // عرض أيقونة تشغيل/إيقاف في الوسط (اختياري)
+              child: Icon(
+                _isPlaying ? Icons.pause_circle_outline : Icons.play_circle_outline,
+                color: Colors.white.withOpacity(0.2),
+                size: 60,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

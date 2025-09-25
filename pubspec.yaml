@@ -37,18 +37,46 @@ dependencies:
   cupertino_icons: ^1.0.2
   get: 4.6.5
   dio: 5.3.3
-#  get_storage: 2.1.0
-  file_picker:
   flutter_svg: 2.0.9
   flutter_rating_bar: ^4.0.0
   moon_icons: ^0.0.1
   rive: ^0.7.0
   intl: ^0.17.0
   video_player: ^2.4.5
-  extended_image: ^8.0.0
   image_picker: ^1.0.0
   permission_handler: ^10.2.0
+  url_launcher: ^6.0.20
+  path: ^1.8.3
+  mime: ^1.0.4
+  get_storage: ^2.1.1
+  charts_flutter: ^0.12.0
+  flutter_stripe: 10.0.0
+  photo_view: ^0.15.0
+  image: ^4.1.3
+  http_parser:
+  flutter_animate:
+  shared_preferences:
+  file_picker:
+  google_maps_flutter: ^2.5.0
+  geocoding: ^2.1.0
+  chewie:
+  uni_links: ^0.5.1
+  firebase_core: ^2.24.2
+  firebase_messaging: ^14.7.9
+  table_calendar:
+  flutter_analog_clock: ^1.0.3
+  flutter_local_notifications: # ^16.3.2
+#  webview_flutter:
+#  uni_links:
+#  webview_flutter_android: ^3.0.0
 
+
+  #  flutter_stripe: ^11.5.0
+
+  #  flutter_stripe: ^2.5.0
+
+
+#  shared_preferences: ^2.1.0
   # package to improve picture
   #  flutter_image_compress: ^1.1.0
   #  permission_handler: ^10.2.0

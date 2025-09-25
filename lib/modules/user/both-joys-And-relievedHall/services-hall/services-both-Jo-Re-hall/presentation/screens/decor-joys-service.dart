@@ -1,7 +1,8 @@
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hall_gradition/core/ui_sizer/app_sizer.dart';
+import '../../../../../../../core/consts/api_const.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/core_components/app_scaffold.dart';
 import '../../../../../../../core/core_components/button.dart';
@@ -20,9 +21,35 @@ class DecorJoysServicesScreen extends GetView<BothJoysReHallController> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor:AppColors.zayteFateh, // لون شريط الحالة
+      statusBarIconBrightness: Brightness.light, // لون أيقونات الشريط (يمكن تغييره حسب الحاجة)
+    ));
+
     Get.lazyPut<BothJoysReHallController>(() => BothJoysReHallController());
     var mq = MediaQuery.of(context).size;
     return AppScaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.zayteFateh,
+        title: TextUtiles(
+          title: "decor",
+          fontSize: 20,
+          fontWeight: FontWeight.w500,
+        ),
+        leading: IconButton(
+          onPressed: () {
+            Get.back();
+          },
+          icon: Padding(
+            padding:  EdgeInsets.only(left: 4.w),
+            child: Icon(
+              Icons.arrow_back_ios_new_sharp,
+              color: Colors.black,
+              size: 24,
+            ),
+          ),
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.only(left: 1.w, right: 1.w),
         child: Container(
@@ -35,7 +62,7 @@ class DecorJoysServicesScreen extends GetView<BothJoysReHallController> {
                   Padding(
                     padding: EdgeInsets.only(left: 0.1.w, right: 0.1.w),
                     child: Container(
-                      height: 28.w,
+                      height: 8.w,
                       width: mq.width,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(
@@ -52,29 +79,29 @@ class DecorJoysServicesScreen extends GetView<BothJoysReHallController> {
                         child: Container(
                           height: 4.w,
                           width: 4.w,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              IconButton(
-                                onPressed: () {
-                                  Get.back();
-                                },
-                                icon: Icon(
-                                  Icons.arrow_back_ios_new_sharp,
-                                  color: Colors.black,
-                                  size: 24,
-                                ),
-                              ),
-                              SizedBox(
-                                width: 25.w,
-                              ),
-                              TextUtiles(
-                                title: "decor",
-                                fontSize: 16.5,
-                                fontWeight: FontWeight.w500,
-                              )
-                            ],
-                          ),
+                          // child: Row(
+                          //   mainAxisAlignment: MainAxisAlignment.start,
+                          //   children: [
+                          //     IconButton(
+                          //       onPressed: () {
+                          //         Get.back();
+                          //       },
+                          //       icon: Icon(
+                          //         Icons.arrow_back_ios_new_sharp,
+                          //         color: Colors.black,
+                          //         size: 24,
+                          //       ),
+                          //     ),
+                          //     SizedBox(
+                          //       width: 25.w,
+                          //     ),
+                          //     TextUtiles(
+                          //       title: "decor",
+                          //       fontSize: 19.5,
+                          //       fontWeight: FontWeight.w500,
+                          //     )
+                          //   ],
+                          // ),
                         ),
                       ),
                     ),
@@ -99,43 +126,50 @@ class DecorJoysServicesScreen extends GetView<BothJoysReHallController> {
                         height: 124.w,
                         width: 88.w,
                         // color: Colors.red,
-                        child: ListView(
+                        child:
+                        ListView(
                           children: [
                             //what  occasion?
-
                             GridView.builder(
                               physics: NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 1,
-                                  crossAxisSpacing: 1.w,
-                                  mainAxisSpacing: 2.w,
-                                  // childAspectRatio: 1,
-                                  mainAxisExtent: 235),
-                              itemCount: 2,
+                                crossAxisCount: 1,
+                                crossAxisSpacing: 1.w,
+                                mainAxisSpacing: 2.w,
+                                mainAxisExtent: 235,
+                              ),
+                              itemCount: controller.joysServices
+                                  .where((service) => service.name.toLowerCase().contains('decoration'))
+                                  .expand((service) => service.images)
+                                  .toList()
+                                  .length,
                               itemBuilder: (context, index) {
-                                return
-                                  Stack(
-                                    alignment: Alignment.topLeft,
-                                    children: [
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          // borderRadius:
-                                          // BorderRadius.all(Radius.circular(9)),
-                                          image: DecorationImage(
-                                            image:
-                                            AssetImage('assets/images/decor1.png'),
-                                            // استبدل بالصور المناسبة
-                                            fit: BoxFit.cover,
-                                          ),
+                                // جمع الصور من خدمات الضيافة فقط
+                                final hospitalityImages = controller.joysServices
+                                    .where((service) => service.name.toLowerCase().contains('decoration'))
+                                    .expand((service) => service.images)
+                                    .toList();
+
+                                final imagePath = ApiConst.urlImage + hospitalityImages[index].imagePath;
+
+                                return Stack(
+                                  alignment: Alignment.topLeft,
+                                  children: [
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          image: NetworkImage(imagePath),
+                                          fit: BoxFit.fill,
                                         ),
                                       ),
-
-
-                                    ],
-                                  );
+                                    ),
+                                  ],
+                                );
                               },
                             ),
+
+
                           ],
                         ),
                       ),

@@ -1,16 +1,16 @@
-class StripeSubscriptionModel {
+class PaymentStripeUserModel {
   final String clientSecret;
 
-  StripeSubscriptionModel({required this.clientSecret});
+  PaymentStripeUserModel({required this.clientSecret});
 
-  factory StripeSubscriptionModel.fromJson(Map<String, dynamic> json) {
-    return StripeSubscriptionModel(
-      clientSecret: json['client_secret'] ?? '',
+  factory PaymentStripeUserModel.fromJson(Map<String, dynamic> json) {
+    return PaymentStripeUserModel(
+      clientSecret: json['clientSecret'] ?? '',
     );
   }
 }
 
-class HallModel {
+class HallModelPayment {
   final int id;
   final String hallImage;
   final String name;
@@ -23,7 +23,7 @@ class HallModel {
   final String status;
   final String? subscriptionExpiresAt;
 
-  HallModel({
+  HallModelPayment({
     required this.id,
     required this.hallImage,
     required this.name,
@@ -37,8 +37,8 @@ class HallModel {
     required this.subscriptionExpiresAt,
   });
 
-  factory HallModel.fromJson(Map<String, dynamic> json) {
-    return HallModel(
+  factory HallModelPayment.fromJson(Map<String, dynamic> json) {
+    return HallModelPayment(
       id: json['id'],
       hallImage: json['hall_image'] ?? '',
       name: json['name'],

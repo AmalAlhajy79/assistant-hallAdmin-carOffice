@@ -3,15 +3,21 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:hall_gradition/core/core_components/textUtiles.dart';
 import 'package:hall_gradition/core/ui_sizer/app_sizer.dart';
+import 'package:hall_gradition/modules/user/feedback/presentaion/controller/user-SendFeedbackRat-controller.dart';
+import 'package:hall_gradition/modules/user/feedback/presentaion/screens/send-view-feedback-rating-screen.dart';
 import '../../../../../core/consts/app_colors.dart';
 import '../../modules/user/both-joys-And-relievedHall/joys-And-relieved-details/presentation/screens/joys-relieved-details-screen.dart';
+
+import '../../modules/user/home-user/presentation/controller/home-user-controller.dart';
 import '../../modules/user/inquiry/presentation/screens/send-and-view-user-inquiry.dart';
+import '../../modules/user/send-user-complaint/presentation/screens/send-user-complaint.dart';
+import '../../modules/user/view-hall-policy/presentation/screens/view-hall-policy.dart';
 
 class UserNavigBarHallDetails extends StatelessWidget {
 
-  final NavigaHallDetailsUserController controller =
-  Get.put(NavigaHallDetailsUserController());
-
+  final NavigaHallDetailsUserController controller = Get.put(NavigaHallDetailsUserController());
+  final FeedbackController feedbackController=Get.put(FeedbackController());
+  HomeUserController homeUserController=Get.find();
   @override
   Widget build(BuildContext context) {
     return Obx(() => Container(
@@ -99,7 +105,7 @@ class UserNavigBarHallDetails extends StatelessWidget {
                           : Colors.black,size: 24,),
                     onPressed: () {
                       controller.changeIndex(1);
-                      //   Get.toNamed(HomeHallAdminScreen.name);
+                       Get.to(SendUserComplaintScreen());
                     },
                   ),
                   Positioned(
@@ -141,7 +147,8 @@ class UserNavigBarHallDetails extends StatelessWidget {
                           : Colors.black,size: 25,),
                     onPressed: () {
                       controller.changeIndex(2);
-                      // Get.toNamed(NotificationHallAdminScreen.name);
+                      feedbackController.fetchReviews(homeUserController.hallId_pub.toString());
+                       Get.toNamed(SendFeedbackRatScreen.name);
                     },
                   ),
                   Positioned(
@@ -227,7 +234,7 @@ class UserNavigBarHallDetails extends StatelessWidget {
                             : Colors.black),
                     onPressed: () {
                       controller.changeIndex(4);
-                      // Get.toNamed(NotificationHallAdminScreen.name);
+                     Get.to(ViewHallPolicyScreen());
                     },
                   ),
                   SizedBox(height: 1.w,),

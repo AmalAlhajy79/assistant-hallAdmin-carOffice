@@ -6,6 +6,7 @@ import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/core_components/app_scaffold.dart';
 import '../../../../../../../core/core_components/button.dart';
 import '../../../../../../../core/core_components/textUtiles.dart';
+import '../../../../home-user/presentation/controller/home-user-controller.dart';
 import '../../../services-hall/services-both-Jo-Re-hall/presentation/screens/joys.dart';
 import '../components/joys-photo-details.dart';
 import '../components/joys-video-details.dart';
@@ -22,6 +23,7 @@ class BothRe_JoysHallVideoScreen extends GetView<BothDetailsJoysReHallController
       binding: BothDetailsJoysReHallBinding());
 
   // final BothJoysReHallController controller = Get.put(BothJoysReHallController());
+  HomeUserController homeUserController=Get.put(HomeUserController());
 
   @override
   Widget build(BuildContext context) {
@@ -80,6 +82,7 @@ class BothRe_JoysHallVideoScreen extends GetView<BothDetailsJoysReHallController
                         title: 'Joys',
                         onTap: () {
                           controller.showListVideo1();
+                          controller.fetchEventVideos(homeUserController.hallId_pub);
                         },
                         colorTextStyle: controller.isJoysSelectedVideo.value
                             ? Colors.white
@@ -103,6 +106,7 @@ class BothRe_JoysHallVideoScreen extends GetView<BothDetailsJoysReHallController
                         title: 'Relieved',
                         onTap: () {
                           controller.showListVideo2();
+                          controller.fetchEventVideos(homeUserController.hallId_pub);
                         },
                         colorTextStyle: controller.isJoysSelectedVideo.value
                             ? Colors.black

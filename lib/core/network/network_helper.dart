@@ -40,4 +40,17 @@ abstract class NetworkHelper {
         Map<String, String>? headers,
         Map<String, dynamic>? body
       });
+  Future<AppResponse> reject(
+      String url,
+      {
+        Map<String, String>? headers,
+        Map<String, dynamic>? body
+      });
+  Future<AppResponse> approved(
+      String url,
+      {
+        Map<String, String>? headers,
+        Map<String, dynamic>? body
+      });
+
 }

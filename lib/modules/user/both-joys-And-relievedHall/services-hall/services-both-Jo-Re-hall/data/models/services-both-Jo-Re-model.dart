@@ -1,76 +1,242 @@
-// import 'dart:convert';
-// ShowProviderProfileModel ShowUserProfileModelModelFromJson(String str) => ShowProviderProfileModel.fromJson(json.decode(str));
+import 'dart:convert';
+
+class ViewUserDetailsServiceModel {
+  final int id;
+  final int hallId;
+  final String name;
+  final String servicePrice;
+  final List<String> description;
+  final int isFixed;
+  final String createdAt;
+  final String updatedAt;
+  final List<ImageItem> images;
+  final VideoItem? video;
+
+  ViewUserDetailsServiceModel({
+    required this.id,
+    required this.hallId,
+    required this.name,
+    required this.servicePrice,
+    required this.description,
+    required this.isFixed,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.images,
+    required this.video,
+  });
+
+  factory ViewUserDetailsServiceModel.fromJson(Map<String, dynamic> json) {
+    final desc = json['description'];
+    List<String> parsedDescription = [];
+
+    if (desc is String) {
+      parsedDescription = [desc];
+    } else if (desc is List) {
+      parsedDescription = desc.map<String>((item) => item.toString()).toList();
+    }
+
+    // تحويل الصور
+    List<ImageItem> parsedImages = [];
+    if (json['images'] != null && json['images'] is List) {
+      parsedImages = (json['images'] as List)
+          .map((item) => ImageItem.fromJson(item))
+          .toList();
+    }
+
+    // تحويل الفيديو
+    VideoItem? parsedVideo;
+    if (json['video'] != null && json['video'] is Map<String, dynamic>) {
+      parsedVideo = VideoItem.fromJson(json['video']);
+    }
+
+    return ViewUserDetailsServiceModel(
+      id: json['id'],
+      hallId: json['hall_id'],
+      name: json['name'],
+      servicePrice: json['service_price'],
+      description: parsedDescription,
+      isFixed: json['is_fixed'],
+      createdAt: json['created_at'],
+      updatedAt: json['updated_at'],
+      images: parsedImages,
+      video: parsedVideo,
+    );
+  }
+}
+
+class ImageItem {
+  final int id;
+  final int serviceToHallId;
+  final String imagePath;
+
+  ImageItem({
+    required this.id,
+    required this.serviceToHallId,
+    required this.imagePath,
+  });
+
+  factory ImageItem.fromJson(Map<String, dynamic> json) {
+    return ImageItem(
+      id: json['id'],
+      serviceToHallId: json['servicetohall_id'],
+      imagePath: json['image_path'],
+    );
+  }
+}
+
+class VideoItem {
+  final int id;
+  final int serviceToHallId;
+  final String videoPath;
+
+  VideoItem({
+    required this.id,
+    required this.serviceToHallId,
+    required this.videoPath,
+  });
+
+  factory VideoItem.fromJson(Map<String, dynamic> json) {
+    return VideoItem(
+      id: json['id'],
+      serviceToHallId: json['servicetohall_id'],
+      videoPath: json['video_path'],
+    );
+  }
+}
+
+////
 //
-// class ShowProviderProfileModel {
-//   ProfileProvider profile_provider;
-//   //User user;
+// class ViewUserDetailsServiceModel {
+//   final int id;
+//   final int hallId;
+//   final String name;
+//   final String servicePrice;
+//   final List<String> description;
+//   final int isFixed;
+//   final String createdAt;
+//   final String updatedAt;
+//   final List<dynamic> images;
+//   final dynamic video;
 //
-//   ShowProviderProfileModel({required this.profile_provider});
+//   ViewUserDetailsServiceModel({
+//     required this.id,
+//     required this.hallId,
+//     required this.name,
+//     required this.servicePrice,
+//     required this.description,
+//     required this.isFixed,
+//     required this.createdAt,
+//     required this.updatedAt,
+//     required this.images,
+//     required this.video,
+//   });
 //
-//   factory ShowProviderProfileModel.fromJson(Map<String, dynamic> json) {
-//     print("NNNNNNNNNNNNn");
-//     print(json);
-//     return ShowProviderProfileModel(
-//       profile_provider: ProfileProvider.fromJson(json['profile']),
+//   factory ViewUserDetailsServiceModel.fromJson(Map<String, dynamic> json) {
+//     final desc = json['description'];
+//     List<String> parsedDescription = [];
+//
+//     if (desc is String) {
+//       parsedDescription = [desc];
+//     } else if (desc is List) {
+//       parsedDescription = desc.map<String>((item) => item.toString()).toList();
+//     }
+//
+//     return ViewUserDetailsServiceModel(
+//       id: json['id'],
+//       hallId: json['hall_id'],
+//       name: json['name'],
+//       servicePrice: json['service_price'],
+//       description: parsedDescription,
+//       isFixed: json['is_fixed'],
+//       createdAt: json['created_at'],
+//       updatedAt: json['updated_at'],
+//       images: json['images'] ?? [],
+//       video: json['video'],
 //     );
 //   }
 // }
 //
-// class ProfileProvider {
-//   // int id;
-//   // int userId;
-//   String name = '';
-//   String profileImage = '';
-//   String email = '';
+// //
+// // class ViewUserDetailsServiceModel{
+// //   final int id;
+// //   final int hallId;
+// //   final String name;
+// //   final String servicePrice;
+// //   final String description;
+// //   final bool isFixed;
+// //   final DateTime? createdAt;
+// //   final DateTime? updatedAt;
+// //   final List<ImageItem> images;
+// //   final VideoItem? video;
+// //
+// //   ViewUserDetailsServiceModel({
+// //     required this.id,
+// //     required this.hallId,
+// //     required this.name,
+// //     required this.servicePrice,
+// //     required this.description,
+// //     required this.isFixed,
+// //      this.createdAt,
+// //      this.updatedAt,
+// //     required this.images,
+// //     this.video,
+// //   });
+// //
+// //   factory ViewUserDetailsServiceModel.fromJson(Map<String, dynamic> json) {
+// //     var imageList = (json['images'] as List).map((e) => ImageItem.fromJson(e)).toList();
+// //     var videoItem = json['video'] != null ? VideoItem.fromJson(json['video']) : null;
 //
-//   //Null emailVerifiedAt;
-//   String address = '';
-//   String phoneNumber = '';
+// //     return ViewUserDetailsServiceModel(
+// //       id: json['id'],
+// //       hallId: json['hall_id'],
+// //       name: json['name'],
+// //       servicePrice: json['service_price'],
+// //       description: json['description'],
+// //       isFixed: json['is_fixed'] == 1,
+// //       createdAt: DateTime.parse(json['created_at']),
+// //       updatedAt: DateTime.parse(json['updated_at']),
+// //       images: imageList,
+// //       video: videoItem,
+// //     );
+// //   }
+// // }
 //
-//   // String createdAt;
-//   // String updatedAt;
+// class ImageItem {
+//   final int id;
+//   final int serviceToHallId;
+//   final String imagePath;
 //
-//   ProfileProvider({
-//     // this.id,
-//     // this.userId,
-//     required this.name,
-//     required this.profileImage,
-//     required this.email,
-//     //  this.emailVerifiedAt,
-//     required this.address,
-//     required this.phoneNumber,
-//     // this.createdAt,
-//     // this.updatedAt
+//   ImageItem({
+//     required this.id,
+//     required this.serviceToHallId,
+//     required this.imagePath,
 //   });
 //
-//   ProfileProvider.fromJson(Map<String, dynamic> json) {
-//     // id = json['id'];
-//     // userId = json['User_id'];
-//     print("TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT");
-//     name = json['name'];
-//     print(name);
-//     profileImage = json['profile_image'];
-//     email = json['email'];
-//     //emailVerifiedAt = json['email_verified_at'];
-//     address = json['address'];
-//     phoneNumber = json['phone_number'];
-//     // createdAt = json['created_at'];
-//     // updatedAt = json['updated_at'];
-//   }
-//
-//   Map<String, dynamic> toJson() {
-//     final Map<String, dynamic> data = new Map<String, dynamic>();
-//     // data['id'] = this.id;
-//     // data['User_id'] = this.userId;
-//     data['name'] = this.name;
-//     data['profile_image'] = this.profileImage;
-//     data['email'] = this.email;
-//     //data['email_verified_at'] = this.emailVerifiedAt;
-//     data['address'] = this.address;
-//     data['phone_number'] = this.phoneNumber;
-//     // data['created_at'] = this.createdAt;
-//     // data['updated_at'] = this.updatedAt;
-//     return data;
+//   factory ImageItem.fromJson(Map<String, dynamic> json) {
+//     return ImageItem(
+//       id: json['id'],
+//       serviceToHallId: json['servicetohall_id'],
+//       imagePath: json['image_path'],
+//     );
 //   }
 // }
 //
+// class VideoItem {
+//   final int id;
+//   final int serviceToHallId;
+//   final String videoPath;
+//
+//   VideoItem({
+//     required this.id,
+//     required this.serviceToHallId,
+//     required this.videoPath,
+//   });
+//
+//   factory VideoItem.fromJson(Map<String, dynamic> json) {
+//     return VideoItem(
+//       id: json['id'],
+//       serviceToHallId: json['servicetohall_id'],
+//       videoPath: json['video_path'],
+//     );
+//   }
+// }

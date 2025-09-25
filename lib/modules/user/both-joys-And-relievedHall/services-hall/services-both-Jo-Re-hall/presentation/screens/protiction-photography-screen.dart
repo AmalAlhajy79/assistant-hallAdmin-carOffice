@@ -1,7 +1,8 @@
-import 'package:extended_image/extended_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hall_gradition/core/ui_sizer/app_sizer.dart';
+import '../../../../../../../core/consts/api_const.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/core_components/app_scaffold.dart';
 import '../../../../../../../core/core_components/button.dart';
@@ -20,9 +21,116 @@ class ProtectionPhotogServicesScreen extends GetView<BothJoysReHallController> {
 
   @override
   Widget build(BuildContext context) {
+
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor:Colors.grey.shade300, // لون شريط الحالة
+      statusBarIconBrightness: Brightness.dark, // لون أيقونات الشريط (يمكن تغييره حسب الحاجة)
+    ));
+
     Get.lazyPut<BothJoysReHallController>(() => BothJoysReHallController());
     var mq = MediaQuery.of(context).size;
+
+    final protectionServices = controller.joysServices
+        .where((service) => service.name.toLowerCase().contains('protection'))
+        .toList();
+
+    if (protectionServices.isEmpty) {
+      return AppScaffold(
+        body: Column(
+          children: [
+            Stack(
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(left: 0.1.w, right: 0.1.w),
+                  child: Container(
+                    height: 28.w,
+                    width: mq.width,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                          bottomLeft: Radius.circular(7.w),
+                          bottomRight: Radius.circular(7.w)),
+                      color:AppColors.zayteFateh,
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        left: 1.5.w,
+                        right: 12.w,
+                        bottom: 1.w,
+                      ),
+                      child: Container(
+                        height: 4.w,
+                        width: 4.w,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            IconButton(
+                              onPressed: () {
+                                Get.back();
+                              },
+                              icon: Icon(
+                                Icons.arrow_back_ios_new_sharp,
+                                color: Colors.black,
+                                size: 24,
+                              ),
+                            ),
+                            SizedBox(
+                              width: 20.w,
+                            ),
+                            TextUtiles(
+                              title: "protection service",
+                              fontSize: 17.5,
+                              fontWeight: FontWeight.w500,
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+
+              ],
+            ),
+            Padding(
+              padding:  EdgeInsets.only(top: 50.w),
+              child: Center(
+                child: TextUtiles(title: "the service not found.",fontSize: 17,fontWeight: FontWeight.w400,),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final protectionImages = protectionServices.expand((service) => service.images).toList();
+    final protectionDescription = protectionServices.first.description;
+    final protectionPrice = protectionServices.first.servicePrice;
+    final imagePath = protectionImages.isNotEmpty
+        ? ApiConst.urlImage + protectionImages[0].imagePath
+        : '';
+
+
     return AppScaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.grey.shade300,
+        title: TextUtiles(
+          title: "Protection for photography",
+          fontSize: 19,
+          fontWeight: FontWeight.w500,
+        ),
+        leading: IconButton(
+          onPressed: () {
+            Get.back();
+          },
+          icon: Padding(
+            padding:  EdgeInsets.only(left: 4.w),
+            child: Icon(
+              Icons.arrow_back_ios_new_sharp,
+              color: Colors.black,
+              size: 24,
+            ),
+          ),
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.only(left: 1.w, right: 1.w),
         child: Container(
@@ -35,7 +143,7 @@ class ProtectionPhotogServicesScreen extends GetView<BothJoysReHallController> {
                   Padding(
                     padding: EdgeInsets.only(left: 0.1.w, right: 0.1.w),
                     child: Container(
-                      height: mq.height * 0.58,
+                      height: mq.height * 0.53,
                       width: mq.width,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(
@@ -43,44 +151,44 @@ class ProtectionPhotogServicesScreen extends GetView<BothJoysReHallController> {
                             bottomRight: Radius.circular(7.w)),
                         color: Colors.grey.shade300,
                       ),
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: 1.5.w,
-                          right: 12.w,
-                          bottom: 83.w,
-                        ),
-                        child: Container(
-                          height: 4.w,
-                          width: 4.w,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              IconButton(
-                                onPressed: () {
-                                  Get.back();
-                                },
-                                icon: Icon(
-                                  Icons.arrow_back_ios_new_sharp,
-                                  color: Colors.black,
-                                  size: 23,
-                                ),
-                              ),
-                              SizedBox(
-                                width: 8.w,
-                              ),
-                              TextUtiles(
-                                title: "Protection for photography",
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
+                      // child: Padding(
+                      //   padding: EdgeInsets.only(
+                      //     left: 1.5.w,
+                      //     right: 12.w,
+                      //     bottom: 83.w,
+                      //   ),
+                      //   child: Container(
+                      //     height: 4.w,
+                      //     width: 4.w,
+                      //     child: Row(
+                      //       mainAxisAlignment: MainAxisAlignment.start,
+                      //       children: [
+                      //         IconButton(
+                      //           onPressed: () {
+                      //             Get.back();
+                      //           },
+                      //           icon: Icon(
+                      //             Icons.arrow_back_ios_new_sharp,
+                      //             color: Colors.black,
+                      //             size: 23,
+                      //           ),
+                      //         ),
+                      //         SizedBox(
+                      //           width: 8.w,
+                      //         ),
+                      //         TextUtiles(
+                      //           title: "Protection for photography",
+                      //           fontSize: 16,
+                      //           fontWeight: FontWeight.w500,
+                      //         )
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(left: 10.w, top: 24.w),
+                    padding: EdgeInsets.only(left: 10.w, top: 8.w),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
@@ -91,16 +199,17 @@ class ProtectionPhotogServicesScreen extends GetView<BothJoysReHallController> {
                             borderRadius: BorderRadius.all(Radius.circular(9.w)),
                           ),
                           child: Container(
-                            height: 57.8.w,
+                            height: 74.8.w,
                             //width: mq.width,
                             decoration: BoxDecoration(
                               color: AppColors.white,
                               borderRadius:
-                                  BorderRadius.all(Radius.circular(7.w)),
+                                  BorderRadius.all(Radius.circular(1.w)),
                             ),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.all(Radius.circular(7.w)),
-                              child: Image.asset("assets/images/mobile.png",
+                              borderRadius: BorderRadius.all(Radius.circular(1.w)),
+                              child: Image.network(imagePath,height: 70.8.w,
+                              //asset("assets/images/mobile.png",
                                   fit: BoxFit.fill),
                             ),
                           ),
@@ -136,9 +245,9 @@ class ProtectionPhotogServicesScreen extends GetView<BothJoysReHallController> {
                   children: [
                     Expanded(
                       child: TextUtiles(
-                                          title:
-                        "Mobile phone are placed in coveres, which prevents anyone from taking pictures during the party, to protect privacy.",
-                                          fontSize: 14,
+                                          title:protectionDescription.first,
+                      //  "Mobile phone are placed in coveres, which prevents anyone from taking pictures during the party, to protect privacy.",
+                                          fontSize: 15.4,
                         fontWeight: FontWeight.w400,
                         colorTextStyle: Colors.black87,
                                         ),
@@ -149,7 +258,7 @@ class ProtectionPhotogServicesScreen extends GetView<BothJoysReHallController> {
               Padding(
                 padding: EdgeInsets.only( top: 12.w,right: 1.w),
                 child: ButtonScreen(
-                  title: '100 \$',
+                  title: '${protectionPrice} \$',
                   onTap: () {},
                   colorTextStyle: Colors.white,
                   colorContainer: AppColors.zayteGamiq,

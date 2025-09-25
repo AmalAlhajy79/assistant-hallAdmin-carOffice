@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:hall_gradition/core/ui_sizer/app_sizer.dart';
 import 'package:hall_gradition/modules/user/both-joys-And-relievedHall/services-hall/services-both-Jo-Re-hall/presentation/screens/relieved.dart';
@@ -23,17 +24,23 @@ class BothRe_JoysHallServicesScreen extends GetView<BothJoysReHallController> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor:AppColors.zayteFateh, // لون شريط الحالة
+      statusBarIconBrightness: Brightness.light, // لون أيقونات الشريط (يمكن تغييره حسب الحاجة)
+    ));
     Get.lazyPut<BothJoysReHallController>(() => BothJoysReHallController());
     var mq = MediaQuery.of(context).size;
     return AppScaffold(
-      body: Stack(
+      body:
+      Stack(
         children: [
           Container(
             height: mq.height,
             width: mq.width,
             color: AppColors.zayteFateh,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: 161.w, left: 2.w, right: 12.w),
+            child:
+            Padding(
+              padding: EdgeInsets.only(bottom: 152.w, left: 2.w, right: 12.w),
               child: Container(
                 height: 4.w,
                 width: 4.w,
@@ -41,7 +48,9 @@ class BothRe_JoysHallServicesScreen extends GetView<BothJoysReHallController> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     IconButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Get.back();
+                      },
                       icon: Icon(
                         Icons.arrow_back_ios_new_sharp,
                         color: Colors.black,
@@ -62,7 +71,7 @@ class BothRe_JoysHallServicesScreen extends GetView<BothJoysReHallController> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(top: 12.w, right: 7.w, left: 8.w),
+            padding: EdgeInsets.only(top: 18.w, right: 7.w, left: 8.w),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -101,6 +110,7 @@ class BothRe_JoysHallServicesScreen extends GetView<BothJoysReHallController> {
               ],
             ),
           ),
+
           Obx(() {
             return controller.showList.value ?BothJoysServicesScreen() :   BothRelievedServicesScreen();
           }),

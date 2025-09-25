@@ -1,5 +1,8 @@
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:get_storage/get_storage.dart';
+
+import '../../data/data_sourse/booking-datasourse.dart';
 
 class BookingUserController extends GetxController {
   //calendar
@@ -41,4 +44,29 @@ class BookingUserController extends GetxController {
       selectedCircles[index] = true;
     }
   }
+
+  var serviceDataSource = ServiceDataSource();
+
+  @override
+  void onInit() {
+    super.onInit();
+    serviceDataSource.fetchServices(); // جلب البيانات عند بدء الـ Controller
+  }
+
+  //////// in booking Screen
+  var selectedTime = ''.obs;
+  var selectedIndexMap = <int, bool>{}.obs;
+  var selectedDay = ''.obs;
+
+  var event_date;
+  var time_from;
+  var time_to;
+
+  void toggleSelection(int index, String time) {
+    selectedIndexMap.clear(); // اختيار واحد فقط
+    selectedIndexMap[index] = true;
+    selectedTime.value = time;
+    print("Selected Time: $time");
+  }
+
 }

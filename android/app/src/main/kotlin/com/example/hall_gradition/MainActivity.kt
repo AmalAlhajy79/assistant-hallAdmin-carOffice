@@ -8,7 +8,7 @@ package com.example.hall_gradition
 
 import androidx.multidex.MultiDexApplication
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity: FlutterActivity() {
-    // لا تحتاج لإضافة أي كود خاص هنا إذا كنت تستخدم FlutterActivity
+class MainActivity: FlutterFragmentActivity() {
 }

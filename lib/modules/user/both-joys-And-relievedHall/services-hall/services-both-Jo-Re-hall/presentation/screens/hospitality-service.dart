@@ -1,11 +1,14 @@
-import 'package:extended_image/extended_image.dart';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:hall_gradition/core/consts/api_const.dart';
 import 'package:hall_gradition/core/ui_sizer/app_sizer.dart';
 import '../../../../../../../core/consts/app_colors.dart';
 import '../../../../../../../core/core_components/app_scaffold.dart';
 import '../../../../../../../core/core_components/button.dart';
 import '../../../../../../../core/core_components/textUtiles.dart';
+import '../../data/models/services-both-Jo-Re-model.dart';
 import '../controller/services-both-Jo-Re/services-both-Jo-Re-binding.dart';
 import '../controller/services-both-Jo-Re/services-both-Jo-Re-hall-Controller.dart';
 
@@ -20,6 +23,11 @@ class HospitalityServicesScreen extends GetView<BothJoysReHallController> {
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor:AppColors.zayteFateh, // لون شريط الحالة
+      statusBarIconBrightness: Brightness.light, // لون أيقونات الشريط (يمكن تغييره حسب الحاجة)
+    ));
+
     Get.lazyPut<BothJoysReHallController>(() => BothJoysReHallController());
     var mq = MediaQuery.of(context).size;
     return AppScaffold(
@@ -35,7 +43,7 @@ class HospitalityServicesScreen extends GetView<BothJoysReHallController> {
                   Padding(
                     padding: EdgeInsets.only(left: 0.1.w, right: 0.1.w),
                     child: Container(
-                      height: 28.w,
+                      height: 24.w,
                       width: mq.width,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.only(
@@ -70,7 +78,7 @@ class HospitalityServicesScreen extends GetView<BothJoysReHallController> {
                               ),
                               TextUtiles(
                                 title: "Hospitality",
-                                fontSize: 16.5,
+                                fontSize: 20,
                                 fontWeight: FontWeight.w500,
                               )
                             ],
@@ -99,43 +107,50 @@ class HospitalityServicesScreen extends GetView<BothJoysReHallController> {
                         height: 124.w,
                         width: 88.w,
                         // color: Colors.red,
-                        child: ListView(
+                        child:
+                        ListView(
                           children: [
                             //what  occasion?
-
                             GridView.builder(
                               physics: NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 1,
-                                  crossAxisSpacing: 1.w,
-                                  mainAxisSpacing: 2.w,
-                                  // childAspectRatio: 1,
-                                  mainAxisExtent: 235),
-                              itemCount: 2,
+                                crossAxisCount: 1,
+                                crossAxisSpacing: 1.w,
+                                mainAxisSpacing: 2.w,
+                                mainAxisExtent: 235,
+                              ),
+                              itemCount: controller.joysServices
+                                  .where((service) => service.name.toLowerCase().contains('hospitality'))
+                                  .expand((service) => service.images)
+                                  .toList()
+                                  .length,
                               itemBuilder: (context, index) {
-                                return
-                                  Stack(
-                                    alignment: Alignment.topLeft,
-                                    children: [
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          // borderRadius:
-                                          // BorderRadius.all(Radius.circular(9)),
-                                          image: DecorationImage(
-                                            image:
-                                            AssetImage('assets/images/hospital2.png'),
-                                            // استبدل بالصور المناسبة
-                                            fit: BoxFit.fill,
-                                          ),
+                                // جمع الصور من خدمات الضيافة فقط
+                                final hospitalityImages = controller.joysServices
+                                    .where((service) => service.name.toLowerCase().contains('hospitality'))
+                                    .expand((service) => service.images)
+                                    .toList();
+
+                                final imagePath = ApiConst.urlImage + hospitalityImages[index].imagePath;
+
+                                return Stack(
+                                  alignment: Alignment.topLeft,
+                                  children: [
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        image: DecorationImage(
+                                          image: NetworkImage(imagePath),
+                                          fit: BoxFit.fill,
                                         ),
                                       ),
-
-
-                                    ],
-                                  );
+                                    ),
+                                  ],
+                                );
                               },
                             ),
+
+
                           ],
                         ),
                       ),
